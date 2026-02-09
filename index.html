@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Courrier de Cupidon - Saint-Valentin</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Old+Standard+TT:wght@400;700&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --valentine-red: #c41e3a;
+            --paper-bg: #f9f7f1;
+            --ink-black: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #d1d1d1;
+            background-image: radial-gradient(#bcbcbc 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Old Standard TT', serif;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .newspaper {
+            background: var(--paper-bg);
+            width: 100%;
+            max-width: 850px;
+            padding: 50px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid #ccc;
+            position: relative;
+            color: var(--ink-black);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--ink-black);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .cupid-icon {
+            font-size: 32px;
+            position: absolute;
+            top: 0;
+        }
+
+        .cupid-left {
+            left: 0;
+            transform: scaleX(-1);
+        }
+
+        .cupid-right {
+            right: 0;
+        }
+
+        .newspaper-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .main-headline {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .will-you-be {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .valentine-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 7rem;
+            color: var(--valentine-red);
+            font-weight: 700;
+            line-height: 0.8;
+            margin: 15px 0;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05);
+        }
+
+        .metadata {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            padding: 8px 0;
+            border-top: 1px solid var(--ink-black);
+            border-bottom: 1px solid var(--ink-black);
+            text-transform: uppercase;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .video-section {
+            border-right: 1px solid #ddd;
+            padding-right: 25px;
+        }
+
+        .video-container {
+            width: 100%;
+            border: 1px solid var(--ink-black);
+            padding: 5px;
+            background: white;
+            margin-bottom: 15px;
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+
+        .article-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .article-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        .heart-roses {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .heart-roses img {
+            max-width: 90%;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Flower Code - Petals Animation */
+        .petal {
+            position: fixed;
+            top: -50px;
+            z-index: 9999;
+            pointer-events: none;
+            background: #ff4d6d;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            90% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .newspaper {
+                padding: 30px 20px;
+            }
+
+            .newspaper-name {
+                font-size: 2.5rem;
+            }
+
+            .valentine-text {
+                font-size: 4rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-section {
+                border-right: none;
+                padding-right: 0;
+            }
+
+            .cupid-icon {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Flower Effect Container -->
+    <div id="petal-container"></div>
+
+    <div class="newspaper">
+        <div class="header">
+            <span class="cupid-icon cupid-left">🏹</span>
+            <h1 class="newspaper-name">Le Courrier de Cupidon</h1>
+            <span class="cupid-icon cupid-right">🏹</span>
+        </div>
+
+        <div class="main-headline">
+            <div class="will-you-be">VEUX-TU ÊTRE MON</div>
+            <div class="valentine-text">Valentin?</div>
+        </div>
+
+        <div class="metadata">
+            <span>123 RUE DE L'AMOUR, LOME</span>
+            <span>14 FÉVRIER 2025</span>
+        </div>
+
+        <div class="content-grid">
+            <div class="video-section">
+                <div class="video-container">
+                    <video autoplay muted loop playsinline controls>
+                        <source src="ma-vidéo.mp4" type="video/mp4">
+                        Votre navigateur ne supporte pas la vidéo.
+                    </video>
+                </div>
+                <h2 class="article-title">POUR TOUJOURS MON CŒUR</h2>
+                <p class="article-text">
+                    En cette Saint-Valentin, je nous célèbre : les moments de calme, les éclats de rire qui résonnent et
+                    cet amour qui grandit chaque jour un peu plus. Merci d'être ma partenaire dans ce voyage — pour les
+                    aventures, la chaleur et même les instants qui testent notre patience.
+                </p>
+                <p class="article-text">
+                    Voici à la construction d'une vie pleine de joie, de tendresse et d'un amour sans fin. Joyeuse
+                    Saint-Valentin à celle que je chérirai, aujourd'hui et pour toujours.
+                </p>
+            </div>
+
+            <div class="article-section">
+                <h2 class="article-title">NOTRE TITRE POUR L'ÉTERNITÉ</h2>
+                <p class="article-text">
+                    Dans notre histoire, chaque instant brille comme une pierre précieuse. Des rires que nous avons
+                    partagés aux rêves que nous avons bâtis ensemble, chaque chapitre révèle la profondeur de notre
+                    amour.
+                </p>
+                <p class="article-text">
+                    Main dans la main, nous avons affronté les joies et les défis de la vie, devenant plus forts chaque
+                    jour. Le nôtre est un lien écrit non seulement avec des mots, mais dans la langue de nos cœurs,
+                    créant un conte intemporel de dévotion et de complicité.
+                </p>
+
+                <div class="heart-roses">
+                    <img src="https://luvbox-paris.fr/557-large_default_2x/coeur-de-roses-eternelles-en-velours-large.jpg"
+                        alt="Cœur de roses rouges">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createPetal() {
+            const container = document.getElementById('petal-container');
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+
+            const size = Math.random() * 15 + 10 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+
+            const colors = ['#ff4d6d', '#ff758f', '#c9184a', '#ffb3c1'];
+            petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+            container.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 5000);
+        }
+
+        setInterval(createPetal, 200);
+    </script>
+</body>
+
+</html>
